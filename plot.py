@@ -1,27 +1,41 @@
 import matplotlib.pyplot as plt
 import pandas as pd
+import numpy as np
 
-df = pd.read_csv("data.csv")
+df = pd.read_csv("masses.csv")
 
-fig, ax = plt.subplots(figsize=(10, 6))
-ax.stairs(df["count"], range(121), fill=True, color="steelblue", alpha=0.4)
-ax.stairs(df["count"], range(121), color="steelblue", linewidth=1.5)
+# Special parent particles for detection
+knownParticles = [
+    ("ρ/ω and φ", 0.6, 1.2),
+    ("J/ψ and ψ(2S)", 2.8, 4.0),
+    ("Y", 8.5, 11.0),
+    ("Z boson", 70, 110),
+]
 
-ax.set_yscale("log")
+bins = np.geomspace(0.25, 300, 300).tolist()
 
-ax.set_xlim(0, 120)
-ax.set_ylim(1, 30000)
+plt.figure(figsize=(11, 6))
+plt.hist(df["mass"], bins=bins)
+plt.xscale("log")
+plt.yscale("log")
+plt.xticks([0.5, 1, 3, 10, 30, 91, 300], ["0.5", "1", "3", "10", "30", "91", "300"])
+plt.xlabel("Mass (GeV)")
+plt.ylabel("Events")
+plt.title("100,000 muon pairs from CMS Open Data")
+plt.savefig("overview.png", dpi=200)
+plt.show()
 
-ax.set_xlabel("Invariant mass (GeV)")
-ax.set_ylabel("Events per 1 GeV")
+fig, axes = plt.subplots(2, 2, figsize=(11, 7))
 
-ax.set_title("Muon pairs in CMS Open Data (2011)")
+for ax, (name, low, high) in zip(axes.flat, knownParticles):
+    ax.hist(df["mass"], bins=60, range=(low, high))
+    ax.set_title(name)
+    ax.set_xlabel("Invariant mass in GeV")
+    ax.set_ylabel("Events")
 
-ax.text(3.5, 11000, "J/ψ", ha="center")
-ax.text(9.5, 8000, "Y", ha="center")
-ax.text(91.5, 1100, "Z", ha="center")
+fig.tight_layout()
+fig.savefig("peaks.png", dpi=200)
 
 plt.show()
 
-# known particles list, with a detector to find nearest known particle
-# detect peaks
+
