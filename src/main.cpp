@@ -3,9 +3,8 @@
 
 int main() {
 
-   std::vector<Event> events = readEvents("/Users/yassine261001/Documents/projects/collision-analyzer/data/Dimuon_DoubleMu.csv");
-   std::vector<int> hist(120, 0); // 120 histogram boxes
-   std::ofstream masses("masses.csv");
+   std::vector<Event> events = readEvents("data/Dimuon_DoubleMu.csv");
+   std::ofstream masses("data/masses.csv");
 
    // calculate mass and add raw numbers to masses.csv
    masses << "mass" << '\n';

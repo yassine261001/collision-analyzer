@@ -22,7 +22,7 @@ plt.xticks([0.5, 1, 3, 10, 30, 91, 300], ["0.5", "1", "3", "10", "30", "91", "30
 plt.xlabel("Mass (GeV)")
 plt.ylabel("Events")
 plt.title("100,000 muon pairs from CMS Open Data")
-plt.savefig("overview.png", dpi=200)
+plt.savefig("images/overview.png", dpi=200)
 plt.show()
 
 fig, axes = plt.subplots(2, 2, figsize=(11, 7))
@@ -34,7 +34,7 @@ for ax, (name, low, high) in zip(axes.flat, knownParticles):
     ax.set_ylabel("Events")
 
 fig.tight_layout()
-fig.savefig("peaks.png", dpi=200)
+fig.savefig("images/peaks.png", dpi=200)
 
 plt.show()
 
